@@ -204,7 +204,6 @@
               indent-blankline-nvim
               nvim-lint
               nvim-autopairs
-              neo-tree-nvim
               nui-nvim
               (pkgs.callPackage ./packages/ranger-patched.nix { })
               nvim-web-devicons
