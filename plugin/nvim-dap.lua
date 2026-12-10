@@ -9,13 +9,27 @@ local dapui = require("dapui")
 
 -- Basic debugging keymaps, feel free to change to your liking!
 vim.keymap.set("n", "<F5>", dap.continue, { desc = "Debug: Start/Continue" })
+vim.keymap.set("n", "<F6>", dap.close, { desc = "Debug: Stop" })
+vim.keymap.set("n", "<F8>", dapui.toggle, { desc = "Debug: Toggle UI" })
+-- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
+vim.keymap.set("n", "<F7>", dapui.toggle, { desc = "Debug: See last session result." })
+
 vim.keymap.set("n", "<F1>", dap.step_into, { desc = "Debug: Step Into" })
 vim.keymap.set("n", "<F2>", dap.step_over, { desc = "Debug: Step Over" })
 vim.keymap.set("n", "<F3>", dap.step_out, { desc = "Debug: Step Out" })
--- vim.keymap.set("n", "<leader>b", dap.toggle_breakpoint, { desc = "Debug: Toggle Breakpoint" })
--- vim.keymap.set("n", "<leader>B", function()
--- 	dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
--- end, { desc = "Debug: Set Breakpoint" })
+vim.keymap.set("n", "<F4>", dap.run_to_cursor, { desc = "Debug: Run to cursor" })
+
+vim.keymap.set("n", "<leader>bb", dap.toggle_breakpoint, { desc = "Debug: Toggle Breakpoint" })
+vim.keymap.set("n", "<leader>br", dap.restart_frame, { desc = "Debug: Restart Frame" })
+vim.keymap.set("n", "<leader>bR", dap.restart, { desc = "Debug: Retart" })
+vim.keymap.set("n", "<leader>bc", dap.clear_breakpoints, { desc = "Debug: Clear Breakpoints" })
+vim.keymap.set("n", "<leader>be", dapui.eval, { desc = "Debug: Evaluate an expression" })
+
+local evalBreak = function()
+	dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
+end
+
+vim.keymap.set("n", "<leader>bB", evalBreak, { desc = "Debug: Set Breakpoint with Condition" })
 
 vim.cmd([[
 	nmenu PopUp.Debug:\ Toggle\ breakpoint <cmd>lua require('dap').toggle_breakpoint()<cr>
@@ -43,9 +57,6 @@ dapui.setup({
 		},
 	},
 })
-
--- Toggle to see last session result. Without this, you can't see session output in case of unhandled exception.
-vim.keymap.set("n", "<F7>", dapui.toggle, { desc = "Debug: See last session result." })
 
 dap.listeners.after.event_initialized["dapui_config"] = dapui.open
 dap.listeners.before.event_terminated["dapui_config"] = dapui.close
