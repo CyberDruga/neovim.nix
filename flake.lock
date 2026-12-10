@@ -40,11 +40,11 @@
     "jj-nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1780902568,
-        "narHash": "sha256-eT3J6+CsU3h3ecBE1/tdJ0lFaBtXR9W3aUYcCdTG7Js=",
+        "lastModified": 1795714276,
+        "narHash": "sha256-WmcZhya/jcnFkvl0PINbnysTiuFGsjBlVYHSayNDyv8=",
         "owner": "NicolasGB",
         "repo": "jj.nvim",
-        "rev": "33179e2f15cd48b1a661f5a47088aa981c4ec0b5",
+        "rev": "a3ca5ee11c36ac81794e9e8480309b139bd75113",
         "type": "github"
       },
       "original": {
