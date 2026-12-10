@@ -29,6 +29,11 @@
       flake = false;
     };
 
+    camouflage-nvim = {
+      url = "github:zeybek/camouflage.nvim";
+      flake = false;
+    };
+
     neovim-nightly-overlay = {
       url = "github:nix-community/neovim-nightly-overlay";
     };
@@ -190,7 +195,7 @@
               otter-nvim
               nvim-colorizer-lua
               lspsaga-nvim
-              cloak-nvim
+
               diffview-nvim
               barbar-nvim
               tabular
@@ -209,6 +214,7 @@
               nvim-web-devicons
               plenary-nvim
               (mkPlugin "jj.nvim" inputs.jj-nvim)
+              (mkPlugin "camouflage.nvim" inputs.camouflage-nvim)
             ];
             debugger = [
               nvim-dap
