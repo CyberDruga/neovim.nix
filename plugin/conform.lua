@@ -6,7 +6,7 @@ M.setup({
 		-- have a well standardized coding style. You can add additional
 		-- languages here or re-enable it for the disabled ones.
 
-		if not vim.g.autoformat then
+		if vim.g.Autoformat == 0 then
 			return
 		end
 		local disable_filetypes = { c = true, cpp = true }

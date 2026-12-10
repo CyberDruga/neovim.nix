@@ -4,6 +4,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+vim.opt.sessionoptions:append("globals")
+
 -- Firenvim doesn't support nerd fonts for some reason
 vim.g.have_nerd_font = not vim.g.started_by_firenvim
 
@@ -227,8 +229,10 @@ if vim.version.ge("0.13", vim.version) then
 	require("vim._core.ui2").enable()
 end
 
+-- INFO:
 -- set autoformatting
-vim.g.autoformat = true
+-- Global variables has to be either strings or numbers to be saved on `Session.vim`
+vim.g.Autoformat = 1
 vim.keymap.set({ "n", "v" }, "<leader>ta", function()
-	vim.g.autoformat = not vim.g.autoformat
+	vim.g.Autoformat = vim.g.Autoformat == 0 and 1 or 0
 end, { silent = true, desc = "Toggles [A]utoformat" })
