@@ -4,6 +4,14 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+---Returns true if neovim is running in embed mode.
+---This is a generic check for any embed mode.
+---@return boolean
+function NotEmbedded()
+	local chan = vim.api.nvim_get_chan_info(1)
+	return chan.mode == "rpc" and chan.stream == "stdio"
+end
+
 --- Save globals into Session.vim
 vim.opt.sessionoptions:append("globals")
 
@@ -76,10 +84,13 @@ vim.opt.list = false
 -- NOTE: Disables modeline. Turns out it might enable remote code execution
 vim.o.modeline = false
 
-vim.notify = require("notify")
-vim.print = require("notify")
 
 -- NOTE: Set highlight on search, but clear on pressing <Esc> in normal mode
+
+if NotEmbedded() then
+	vim.notify = Notify
+	vim.print = Notify
+end
 vim.opt.hlsearch = true
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
