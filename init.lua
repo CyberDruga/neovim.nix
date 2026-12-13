@@ -123,6 +123,9 @@ vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right win
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
+vim.keymap.set("n", "<tab>", ":tabnext<cr>", { desc = "Goes to next tab", silent = true })
+vim.keymap.set("n", "<c-i>", "<c-i>", { desc = "Goes to next tab", silent = true, remap = false })
+
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
 --  See `:help vim.highlight.on_yank()`
@@ -135,15 +138,36 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- quit some windows list
-vim.cmd([[
-augroup diagnostics
-  autocmd!
-  autocmd FileType qf,sagarename,gitsigns-blame,fugitiveblame nmap <buffer> q <cmd>q<cr>
-  autocmd FileType vim nmap <buffer> q <cmd>q<cr>
-  autocmd FileType vim nmap <buffer> <esc> <cmd>q<cr>
-  autocmd FileType sagarename nmap <buffer> <esc> <cmd>q<cr>
-augroup end
-]])
+
+vim.api.nvim_create_autocmd(
+	"FileType",
+	{
+		group= vim.api.nvim_create_augroup("diagnostics"),
+		pattern = {
+			"qf",
+			"sagarename",
+			"gitsigns-blame",
+			"fugitiveblame",
+			"vim",
+		},
+		callback = function ()
+			vim.cmd([[
+				norm! q= <nop>
+				norm! q <cmd>q<cr>
+			]])
+		end
+	}
+)
+
+-- vim.cmd([[
+-- augroup diagnostics
+--   autocmd!
+--   autocmd FileType qf,sagarename,gitsigns-blame,fugitiveblame nmap <buffer> <esc> <cmd>q<cr>
+--   autocmd FileType vim nmap <buffer> q <cmd>q<cr>
+--   autocmd FileType vim nmap <buffer> <esc> <cmd>q<cr>
+--   autocmd FileType sagarename nmap <buffer> <esc> <cmd>q<cr>
+-- augroup end
+-- ]])
 
 -- NOTE: weird edge case in an obscure java library called ZK where css files have the extension .css.dsp
 vim.cmd([[
@@ -200,6 +224,8 @@ vim.keymap.set({ "n", "v" }, "<leader>a|", ":Tab /|<cr>", { silent = true, desc 
 vim.keymap.set({ "n", "v" }, "<leader>a ", ":Tab / <cr>", { silent = true, desc = "Aligns text using [ ]" })
 vim.keymap.set({ "n", "v" }, "<leader>a;", ":Tab /;<cr>", { silent = true, desc = "Aligns text using [;]" })
 vim.keymap.set({ "n", "v" }, "<leader>a;", ":Tab<cr>", { silent = true, desc = "Re-aligns text" })
+
+vim.keymap.set({ "n", "v" }, "gH", ":help!<cr>", { silent = true, desc = "Re-aligns text" })
 
 vim.cmd([[
 	unmenu PopUp.How-to\ disable\ mouse

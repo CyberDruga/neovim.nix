@@ -16,6 +16,12 @@ vim.keymap.set(
 )
 vim.keymap.set(
 	"n",
+	"<leader>cl",
+	"<cmd>BufferCloseBuffersLeft<CR>",
+	{ silent = true, desc = "[c]lose all to the [l]eft" }
+)
+vim.keymap.set(
+	"n",
 	"<leader>cA",
 	"<cmd>BufferCloseAllButCurrent<CR>",
 	{ silent = true, desc = "[c]lose [A]ll buffers but current" }

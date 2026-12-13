@@ -212,11 +212,22 @@ if nixCats("typescript") then
 	}
 end
 
+if nixCats("ocaml") then
+	servers.ocamllsp = {
+		cmd = {
+			"ocamllsp",
+			"--stdio"
+		},
+		filetypes = {
+			"ocaml",
+		},
+	}
+end
+
+-- vim.lsp.log.set_level("debug")
+
 -- NOTE: Lua is important to edit the neovim config
 servers.lua_ls = {
-	-- cmd = {...},
-	-- filetypes = { ...},
-	-- capabilities = {},
 	settings = {
 		Lua = {
 			completion = {
